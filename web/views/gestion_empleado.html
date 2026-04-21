@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Tech S.A. &#8211; Mis Gestiones</title>
+    <link rel="stylesheet" href="/Proyecto_Progra/css/global.css">
+    <link rel="stylesheet" href="/Proyecto_Progra/css/marcaje.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Proyecto_Progra/css/gestion_empleado.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="/Proyecto_Progra/img/logo_sin_fondo.png" alt="Nexora">
+            <div class="sidebar-logo-text">
+                <span class="logo-name">NEXORA TECH</span>
+                <span class="logo-sub">Control de Turnos</span>
+            </div>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">JM</div>
+            <div class="profile-info">
+                <div class="profile-name">Juan Martinez</div>
+                <div class="profile-role">
+                    <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+                    Empleado
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Mi Turno</div>
+            <a class="nav-item" href="/Proyecto_Progra/views/marcaje.jsp">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Marcaje</span>
+            </a>
+
+            <div class="nav-section-label">Gestiones</div>
+
+            <a class="nav-item active" data-section="gestiones" href="#" onclick="mostrarSeccion('gestiones');return false;">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Mis Solicitudes</span>
+            </a>
+
+            <a class="nav-item" data-section="cambioturno" href="#" onclick="mostrarSeccion('cambioturno');return false;">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"/>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                        <polyline points="7 23 3 19 7 15"/>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Cambio de Turno</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-toggle" id="sidebarToggle">
+            <span class="toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </span>
+            <span class="toggle-label">Colapsar</span>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title" id="topbarTitle">Mis Solicitudes</div>
+                <div class="topbar-breadcrumb">Inicio / <span id="breadcrumbSub">Gestiones del Empleado</span></div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-date" id="topbarDate"></div>
+                <div class="topbar-btn" onclick="window.location.href='/Proyecto_Progra/LoginServlet?action=logout'" title="Cerrar sesion">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+
+            <!-- ══ SECCION: MIS SOLICITUDES ══ -->
+            <div class="section active" id="sec-gestiones">
+
+                <div id="msgExitoGestion" class="msg-exito">&#10003; Gestion creada con exito. El administrador revisara tu solicitud.</div>
+
+                <div class="form-card">
+                    <div class="form-card-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Nueva Solicitud
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label class="form-label">Tipo de Gestion <span class="required">*</span></label>
+                            <input type="hidden" id="tipoGestionSeleccionado" value="">
+                            <div class="tipo-grid">
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'Vacaciones')">🏖️ Vacaciones</div>
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'Permiso Personal')">📋 Permiso Personal</div>
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'IGSS')">🏥 Citas al IGSS</div>
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'Licencia Cumpleanos')">🎂 Licencia Cumpleaños</div>
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'Suspension Laboral')">⚠️ Suspension Laboral</div>
+                                <div class="tipo-chip" onclick="seleccionarTipo(this,'Otros')">📝 Otros</div>
+                            </div>
+                            <span class="field-error" id="errTipo"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Fecha Inicio <span class="required">*</span></label>
+                            <div class="date-wrap">
+                                <input type="date" class="form-input" id="gFechaInicio">
+                                <span class="cal-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                            </div>
+                            <span class="field-error" id="errFechaInicio"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Fecha Fin <span class="required">*</span></label>
+                            <div class="date-wrap">
+                                <input type="date" class="form-input" id="gFechaFin">
+                                <span class="cal-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                            </div>
+                            <span class="field-error" id="errFechaFin"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label">Motivo de la Solicitud <span class="required">*</span></label>
+                            <textarea class="form-textarea" id="gMotivo" placeholder="Describe el motivo de tu solicitud..."></textarea>
+                            <span class="field-error" id="errMotivo"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn-cancel" onclick="limpiarGestion()">Limpiar</button>
+                            <button class="btn-submit" onclick="enviarGestion()">Guardar Solicitud</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial -->
+                <div class="form-card">
+                    <div class="form-card-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Mis Solicitudes Enviadas
+                    </div>
+                    <div class="historial-solicitudes" id="historialGestiones">
+                        <div class="solicitud-item">
+                            <div>
+                                <div class="sol-tipo">Permiso Personal</div>
+                                <div class="sol-fecha">15/03/2024 al 16/03/2024 &nbsp;·&nbsp; Cita medica</div>
+                            </div>
+                            <span class="sol-estado est-aprobada">Aprobada</span>
+                        </div>
+                        <div class="solicitud-item" id="sol-g-1">
+                            <div>
+                                <div class="sol-tipo">Vacaciones</div>
+                                <div class="sol-fecha">01/04/2024 al 07/04/2024 &nbsp;·&nbsp; Vacaciones anuales</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span class="sol-estado est-pendiente">Pendiente</span>
+                                <button class="btn-cancelar-sol" onclick="abrirModalCancelar('sol-g-1')">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                    Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ SECCION: CAMBIO DE TURNO ══ -->
+            <div class="section" id="sec-cambioturno">
+
+                <div id="msgExitoCambio" class="msg-exito">&#10003; Cambio de turno solicitado con exito. El administrador revisara tu solicitud.</div>
+
+                <div class="form-card">
+                    <div class="form-card-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                        Solicitar Cambio de Turno
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label">Fecha de Solicitud <span class="required">*</span></label>
+                            <div class="date-wrap">
+                                <input type="date" class="form-input" id="ctFechaInicial">
+                                <span class="cal-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                            </div>
+                            <span class="field-error" id="errCtFechaInicial"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Turno Actual</label>
+                            <input type="hidden" id="ctTurnoInicial" value="">
+                            <div class="turno-readonly" id="turnoActualDisplay">
+                                <span class="dot"></span>
+                                <span id="turnoActualTexto">Cargando...</span>
+                                <span class="lock">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </span>
+                            </div>
+                            <span class="field-error" id="errCtTurnoInicial"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Fecha Nueva <span class="required">*</span></label>
+                            <div class="date-wrap">
+                                <input type="date" class="form-input" id="ctFechaNueva">
+                                <span class="cal-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                            </div>
+                            <span class="field-error" id="errCtFechaNueva"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Turno Nuevo <span class="required">*</span></label>
+                            <select class="form-select" id="ctTurnoNuevo" onchange="validarTurnosDiferentes()">
+                                <option value="">Seleccionar turno</option>
+                                <option value="Matutino">Matutino (06:00 - 14:00)</option>
+                                <option value="Vespertino">Vespertino (14:00 - 22:00)</option>
+                                <option value="Diurno">Diurno (08:00 - 16:00)</option>
+                            </select>
+                            <span class="field-error" id="errCtTurnoNuevo"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label">Justificacion <span class="required">*</span></label>
+                            <textarea class="form-textarea" id="ctJustificacion" placeholder="Explica el motivo del cambio de turno..."></textarea>
+                            <span class="field-error" id="errCtJustificacion"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn-cancel" onclick="limpiarCambio()">Limpiar</button>
+                            <button class="btn-submit" onclick="enviarCambioTurno()">Guardar Solicitud</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial cambios -->
+                <div class="form-card">
+                    <div class="form-card-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Mis Solicitudes de Cambio
+                    </div>
+                    <div class="historial-solicitudes" id="historialCambios">
+                        <div class="solicitud-item" id="sol-c-1">
+                            <div>
+                                <div class="sol-tipo">Cambio de Turno</div>
+                                <div class="sol-fecha">20/03/2024 &nbsp;·&nbsp; Matutino → Vespertino &nbsp;·&nbsp; Cita medica urgente</div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span class="sol-estado est-pendiente">Pendiente</span>
+                                <button class="btn-cancelar-sol" onclick="abrirModalCancelar('sol-c-1')">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                    Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" style="position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:8px;z-index:9999;align-items:flex-end;"></div>
+
+<!-- Modal confirmar cancelacion -->
+<div class="modal-overlay-cancel" id="modalCancelar">
+    <div class="modal-cancel">
+        <div class="modal-cancel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            Cancelar Solicitud
+        </div>
+        <div class="modal-cancel-sub">¿Estas seguro que deseas cancelar esta solicitud? Esta accion no se puede deshacer.</div>
+        <div class="modal-cancel-actions">
+            <button class="btn-no" onclick="cerrarModalCancelar()">No, mantener</button>
+            <button class="btn-si-cancelar" onclick="confirmarCancelar()">Si, cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/Proyecto_Progra/js/main.js"></script>
+<script>
+function mostrarSeccion(sec) {
+    var titulos = { gestiones:'Mis Solicitudes', cambioturno:'Cambio de Turno' };
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+    var el = document.getElementById('sec-' + sec);
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.nav-item[data-section]').forEach(function(item){
+        item.classList.toggle('active', item.getAttribute('data-section') === sec);
+    });
+    document.getElementById('topbarTitle').textContent   = titulos[sec] || sec;
+    document.getElementById('breadcrumbSub').textContent = titulos[sec] || sec;
+}
+
+function seleccionarTipo(chip, tipo) {
+    document.querySelectorAll('.tipo-chip').forEach(function(c){ c.classList.remove('selected'); });
+    chip.classList.add('selected');
+    document.getElementById('tipoGestionSeleccionado').value = tipo;
+    document.getElementById('errTipo').textContent = '';
+}
+
+function enviarGestion() {
+    var tipo       = document.getElementById('tipoGestionSeleccionado').value;
+    var fechaInicio = document.getElementById('gFechaInicio').value;
+    var fechaFin    = document.getElementById('gFechaFin').value;
+    var motivo      = document.getElementById('gMotivo').value.trim();
+    var valido = true;
+
+    document.getElementById('errTipo').textContent       = '';
+    document.getElementById('errFechaInicio').textContent = '';
+    document.getElementById('errFechaFin').textContent    = '';
+    document.getElementById('errMotivo').textContent      = '';
+
+    if (!tipo)       { document.getElementById('errTipo').textContent        = 'Selecciona un tipo de gestion.'; valido = false; }
+    if (!fechaInicio){ document.getElementById('errFechaInicio').textContent = 'Ingresa la fecha de inicio.'; valido = false; }
+    if (!fechaFin)   { document.getElementById('errFechaFin').textContent    = 'Ingresa la fecha de fin.'; valido = false; }
+    if (!motivo)     { document.getElementById('errMotivo').textContent      = 'Ingresa el motivo de la solicitud.'; valido = false; }
+    if (!valido) return;
+
+    var item = crearItemSolicitud(tipo, formatFecha(fechaInicio) + ' al ' + formatFecha(fechaFin) + ' &nbsp;·&nbsp; ' + motivo, 'Pendiente');
+    var h = document.getElementById('historialGestiones');
+    h.insertBefore(item, h.firstChild);
+
+    document.getElementById('msgExitoGestion').classList.add('visible');
+    setTimeout(function(){ document.getElementById('msgExitoGestion').classList.remove('visible'); }, 4000);
+    limpiarGestion();
+}
+
+function validarTurnosDiferentes() {
+    var ti = document.getElementById('ctTurnoInicial').value;
+    var tn = document.getElementById('ctTurnoNuevo').value;
+    if (ti && tn && ti === tn) {
+        document.getElementById('errCtTurnoNuevo').textContent = 'Ya tienes el turno ' + tn + '. Selecciona un turno diferente.';
+    } else {
+        document.getElementById('errCtTurnoNuevo').textContent = '';
+    }
+}
+
+function enviarCambioTurno() {
+    var fi  = document.getElementById('ctFechaInicial').value;
+    var ti  = document.getElementById('ctTurnoInicial').value;
+    var fn  = document.getElementById('ctFechaNueva').value;
+    var tn  = document.getElementById('ctTurnoNuevo').value;
+    var jus = document.getElementById('ctJustificacion').value.trim();
+    var valido = true;
+
+    ['errCtFechaInicial','errCtTurnoInicial','errCtFechaNueva','errCtTurnoNuevo','errCtJustificacion'].forEach(function(id){
+        document.getElementById(id).textContent = '';
+    });
+
+    if (ti && tn && ti === tn) { document.getElementById('errCtTurnoNuevo').textContent = 'Ya tienes el turno ' + tn + '. Selecciona un turno diferente.'; valido = false; }
+    if (!fi)  { document.getElementById('errCtFechaInicial').textContent  = 'Ingresa la fecha de solicitud.'; valido = false; }
+    if (!ti)  { document.getElementById('errCtTurnoInicial').textContent  = 'Selecciona el turno inicial.'; valido = false; }
+    if (!fn)  { document.getElementById('errCtFechaNueva').textContent    = 'Ingresa la fecha nueva.'; valido = false; }
+    if (!tn)  { document.getElementById('errCtTurnoNuevo').textContent    = 'Selecciona el turno nuevo.'; valido = false; }
+    if (!jus) { document.getElementById('errCtJustificacion').textContent = 'Ingresa la justificacion.'; valido = false; }
+    if (!valido) return;
+
+    var item = crearItemSolicitud('Cambio de Turno', formatFecha(fi) + ' &nbsp;·&nbsp; ' + ti + ' → ' + tn + ' &nbsp;·&nbsp; ' + jus, 'Pendiente');
+    var h = document.getElementById('historialCambios');
+    h.insertBefore(item, h.firstChild);
+
+    document.getElementById('msgExitoCambio').classList.add('visible');
+    setTimeout(function(){ document.getElementById('msgExitoCambio').classList.remove('visible'); }, 4000);
+    limpiarCambio();
+}
+
+function limpiarGestion() {
+    document.querySelectorAll('.tipo-chip').forEach(function(c){ c.classList.remove('selected'); });
+    document.getElementById('tipoGestionSeleccionado').value = '';
+    document.getElementById('gFechaInicio').value = '';
+    document.getElementById('gFechaFin').value    = '';
+    document.getElementById('gMotivo').value      = '';
+    ['errTipo','errFechaInicio','errFechaFin','errMotivo'].forEach(function(id){
+        document.getElementById(id).textContent = '';
+    });
+}
+
+function limpiarCambio() {
+    document.getElementById('ctFechaInicial').value  = '';
+    document.getElementById('ctTurnoInicial').value  = '';
+    document.getElementById('ctFechaNueva').value    = '';
+    document.getElementById('ctTurnoNuevo').value    = '';
+    document.getElementById('ctJustificacion').value = '';
+    ['errCtFechaInicial','errCtTurnoInicial','errCtFechaNueva','errCtTurnoNuevo','errCtJustificacion'].forEach(function(id){
+        document.getElementById(id).textContent = '';
+    });
+}
+
+function formatFecha(f) {
+    if (!f) return '';
+    var p = f.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var el = document.getElementById('topbarDate');
+    if (el) el.textContent = new Date().toLocaleDateString('es-GT', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    var btn = document.getElementById('sidebarToggle');
+    var sb  = document.getElementById('sidebar');
+    if (btn && sb) btn.addEventListener('click', function(){ sb.classList.toggle('collapsed'); });
+    if (window.location.hash === '#cambioTurno') mostrarSeccion('cambioturno');
+
+    /* Auto-rellenar turno actual desde localStorage (guardado al hacer login) */
+    var turnoGuardado = localStorage.getItem('turnoEmpleado') || 'Matutino';
+    document.getElementById('ctTurnoInicial').value = turnoGuardado;
+    document.getElementById('turnoActualTexto').textContent = turnoGuardado;
+});
+
+/* ── Modal cancelar solicitud ── */
+var solIdParaCancelar = null;
+
+function abrirModalCancelar(solId) {
+    solIdParaCancelar = solId;
+    document.getElementById('modalCancelar').classList.add('visible');
+}
+
+function cerrarModalCancelar() {
+    document.getElementById('modalCancelar').classList.remove('visible');
+    solIdParaCancelar = null;
+}
+
+function confirmarCancelar() {
+    if (!solIdParaCancelar) return;
+    var item = document.getElementById(solIdParaCancelar);
+    if (item) {
+        /* Animacion de salida */
+        item.style.transition = 'opacity 0.3s, transform 0.3s';
+        item.style.opacity    = '0';
+        item.style.transform  = 'translateX(30px)';
+        setTimeout(function() { item.remove(); }, 320);
+    }
+    cerrarModalCancelar();
+    mostrarToastLocal('Solicitud cancelada correctamente.', 'success');
+}
+
+/* Toast local (por si main.js no esta cargado) */
+function mostrarToastLocal(mensaje, tipo) {
+    var container = document.getElementById('toastContainer');
+    if (!container) return;
+    var colores = {
+        success: { bg:'rgba(5,150,105,0.12)', border:'rgba(5,150,105,0.3)', color:'#34d399' },
+        error:   { bg:'rgba(239,68,68,0.1)',  border:'rgba(239,68,68,0.3)',  color:'#f87171' }
+    };
+    var c = colores[tipo] || colores.success;
+    var div = document.createElement('div');
+    div.style.cssText = 'background:'+c.bg+';border:1px solid '+c.border+';color:'+c.color+';padding:12px 18px;border-radius:12px;font-family:Outfit,sans-serif;font-size:0.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.3);transform:translateX(120%);transition:transform 0.35s;max-width:320px;';
+    div.textContent = mensaje;
+    container.appendChild(div);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ div.style.transform='translateX(0)'; }); });
+    setTimeout(function(){ div.style.transform='translateX(120%)'; setTimeout(function(){ if(div.parentNode) div.parentNode.removeChild(div); },400); }, 3500);
+}
+
+/* Agregar boton cancelar a nuevas solicitudes dinamicas */
+function crearItemSolicitud(tipo, fechaTexto, estado) {
+    var id = 'sol-' + Date.now();
+    var item = document.createElement('div');
+    item.className = 'solicitud-item';
+    item.id = id;
+    var cancelBtn = estado === 'Pendiente' ?
+        '<button class="btn-cancelar-sol" onclick="abrirModalCancelar(''+id+'')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Cancelar</button>' : '';
+    item.innerHTML =
+        '<div><div class="sol-tipo">'+tipo+'</div><div class="sol-fecha">'+fechaTexto+'</div></div>' +
+        '<div style="display:flex;align-items:center;gap:10px;"><span class="sol-estado est-pendiente">'+estado+'</span>'+cancelBtn+'</div>';
+    return item;
+}
+</script>
+</body>
+</html>

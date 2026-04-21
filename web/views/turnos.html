@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Tech S.A. &#8211; Asignacion de Turnos</title>
+    <link rel="stylesheet" href="/Proyecto_Progra/css/global.css">
+    <link rel="stylesheet" href="/Proyecto_Progra/css/turnos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ═══════════════════════════════
+         SIDEBAR
+    ════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="/Proyecto_Progra/img/logo_sin_fondo.png" alt="Nexora">
+            <div class="sidebar-logo-text">
+                <span class="logo-name">NEXORA TECH</span>
+                <span class="logo-sub">Control de Turnos</span>
+            </div>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">AA</div>
+            <div class="profile-info">
+                <div class="profile-name">Admin Area</div>
+                <div class="profile-role">
+                    <svg width="7" height="7" viewBox="0 0 8 8" fill="currentColor"><circle cx="4" cy="4" r="4"/></svg>
+                    AdminArea
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-label">Gestion</div>
+
+            <a class="nav-item active" data-section="asignar" href="#">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8"  y1="2" x2="8"  y2="6"/>
+                        <line x1="3"  y1="10" x2="21" y2="10"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Asignar Turno</span>
+            </a>
+
+            <a class="nav-item" data-section="historial" href="#">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Historial</span>
+            </a>
+
+            <div class="nav-section-label">Solicitudes</div>
+
+            <a class="nav-item" href="solicitudes.html">
+                <span class="nav-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                </span>
+                <span class="nav-label">Solicitudes</span>
+                <span class="nav-badge">2</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-toggle" id="sidebarToggle">
+            <span class="toggle-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </span>
+            <span class="toggle-label">Colapsar</span>
+        </div>
+
+    </aside>
+
+    <!-- ═══════════════════════════════
+         CONTENIDO PRINCIPAL
+    ════════════════════════════════ -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title" id="topbarTitle">Asignar Turno</div>
+                <div class="topbar-breadcrumb">Inicio / <span id="breadcrumbSub">Asignacion de Turnos</span></div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-date" id="topbarDate"></div>
+                <div class="topbar-btn" onclick="window.location.href='LoginServlet?action=logout'" title="Cerrar sesion">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+
+            <!-- ════════════════════════
+                 SECCION: ASIGNAR
+            ════════════════════════ -->
+            <div class="section active" id="sec-asignar">
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon si-purple">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div><div class="stat-value">24</div><div class="stat-label">Empleados Activos</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon si-orange">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div><div class="stat-value">8</div><div class="stat-label">Turno Matutino</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon si-blue">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </div>
+                        <div><div class="stat-value">10</div><div class="stat-label">Turno Vespertino</div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon si-green">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                        </div>
+                        <div><div class="stat-value">6</div><div class="stat-label">Turno Diurno</div></div>
+                    </div>
+                </div>
+
+                <div class="turnos-grid">
+
+                    <!-- Formulario asignacion -->
+                    <div class="t-card">
+                        <div class="t-card-header">
+                            <div class="t-card-title">Nueva Asignacion de Turno</div>
+                        </div>
+                        <div class="t-card-body">
+                            <form id="formTurno" action="TurnoServlet" method="POST" novalidate>
+                                <input type="hidden" name="action" value="asignar">
+                                <input type="hidden" name="turnoSeleccionado" id="turnoSeleccionado">
+
+                                <div class="form-grid-2">
+
+                                    <!-- Empleado -->
+                                    <div class="form-group full">
+                                        <label class="form-label">Empleado <span style="color:#f87171">*</span></label>
+                                        <select name="idEmpleado" id="f-empleado" class="form-select">
+                                            <option value="">Seleccionar empleado</option>
+                                            <option value="1">Juan Martinez — Sistemas</option>
+                                            <option value="2">Ana Lopez — Contabilidad</option>
+                                            <option value="3">Carlos Ruiz — RRHH</option>
+                                            <option value="4">Maria Gonzalez — IT</option>
+                                            <option value="5">Pedro Castillo — Ventas</option>
+                                        </select>
+                                        <span class="form-field-error" id="err-empleado"></span>
+                                    </div>
+
+                                    <!-- Selector visual de turno -->
+                                    <div class="form-group full">
+                                        <label class="form-label">Turno <span style="color:#f87171">*</span> &nbsp;<span style="color:rgba(156,233,251,0.4);font-size:0.65rem;">(RN02: Max 8 horas)</span></label>
+                                        <div class="turno-selector">
+
+                                            <div class="turno-option" id="opt-matutino" onclick="seleccionarTurno('Matutino', this)">
+                                                <div class="turno-icon to-matutino">&#127774;</div>
+                                                <span class="turno-name">Matutino</span>
+                                                <span class="turno-hours">06:00 &#8211; 14:00</span>
+                                            </div>
+
+                                            <div class="turno-option" id="opt-vespertino" onclick="seleccionarTurno('Vespertino', this)">
+                                                <div class="turno-icon to-vespertino">&#127751;</div>
+                                                <span class="turno-name">Vespertino</span>
+                                                <span class="turno-hours">14:00 &#8211; 22:00</span>
+                                            </div>
+
+                                            <div class="turno-option" id="opt-diurno" onclick="seleccionarTurno('Diurno', this)">
+                                                <div class="turno-icon to-diurno">&#9728;</div>
+                                                <span class="turno-name">Diurno</span>
+                                                <span class="turno-hours">08:00 &#8211; 16:00</span>
+                                            </div>
+
+                                        </div>
+                                        <span class="form-field-error" id="err-turno"></span>
+                                    </div>
+
+                                    <!-- Fechas -->
+                                    <div class="form-group">
+                                        <label class="form-label">Fecha Inicio <span style="color:#f87171">*</span></label>
+                                        <input type="date" name="fechaInicio" id="f-fechaInicio" class="form-input">
+                                        <span class="form-field-error" id="err-fechaInicio"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Fecha Fin <span style="color:#f87171">*</span></label>
+                                        <input type="date" name="fechaFin" id="f-fechaFin" class="form-input">
+                                        <span class="form-field-error" id="err-fechaFin"></span>
+                                    </div>
+
+                                    <!-- Nota RN02 -->
+                                    <div class="alerta-rn02">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <line x1="12" y1="8" x2="12" y2="12"/>
+                                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                        </svg>
+                                        <span><strong>RN02:</strong> Cada turno tiene una duracion maxima de 8 horas. Los turnos disponibles son Matutino, Vespertino y Diurno.</span>
+                                    </div>
+
+                                    <div class="form-actions-row">
+                                        <button type="button" class="btn-cancel" onclick="limpiarFormulario()">Limpiar</button>
+                                        <button type="submit" class="btn-submit" id="btnGuardar">Guardar Asignacion</button>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Panel derecho: asignaciones vigentes -->
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+
+                        <!-- Resumen turno seleccionado -->
+                        <div class="t-card" id="resumenTurno" style="display:none;">
+                            <div class="t-card-header">
+                                <div class="t-card-title">Resumen</div>
+                            </div>
+                            <div class="t-card-body" style="display:flex;flex-direction:column;gap:10px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+                                    <span style="font-size:0.78rem;color:rgba(255,255,255,0.4);">Empleado</span>
+                                    <span style="font-size:0.82rem;font-weight:600;color:#fff;" id="resEmpleado">—</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+                                    <span style="font-size:0.78rem;color:rgba(255,255,255,0.4);">Turno</span>
+                                    <span id="resTurno">—</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+                                    <span style="font-size:0.78rem;color:rgba(255,255,255,0.4);">Periodo</span>
+                                    <span style="font-size:0.78rem;font-weight:600;color:#9ce9fb;" id="resPeriodo">—</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+                                    <span style="font-size:0.78rem;color:rgba(255,255,255,0.4);">Horas/dia</span>
+                                    <span style="font-size:0.82rem;font-weight:700;color:#34d399;">8 horas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Asignaciones recientes -->
+                        <div class="t-card">
+                            <div class="t-card-header">
+                                <div class="t-card-title">Asignaciones Vigentes</div>
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:6px;padding:14px;">
+
+                                <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;">
+                                    <div class="user-avatar">JM</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:0.82rem;font-weight:600;color:#fff;">Juan Martinez</div>
+                                        <div style="font-size:0.7rem;color:rgba(255,255,255,0.3);">01/03 &#8211; 31/03/2024</div>
+                                    </div>
+                                    <span class="badge-turno bt-matutino">&#127774; Matutino</span>
+                                </div>
+
+                                <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;">
+                                    <div class="user-avatar" style="background:linear-gradient(135deg,#059669,#047857)">AL</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:0.82rem;font-weight:600;color:#fff;">Ana Lopez</div>
+                                        <div style="font-size:0.7rem;color:rgba(255,255,255,0.3);">15/03 &#8211; 30/03/2024</div>
+                                    </div>
+                                    <span class="badge-turno bt-vespertino">&#127751; Vespertino</span>
+                                </div>
+
+                                <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;">
+                                    <div class="user-avatar" style="background:linear-gradient(135deg,#d97706,#b45309)">PC</div>
+                                    <div style="flex:1;">
+                                        <div style="font-size:0.82rem;font-weight:600;color:#fff;">Pedro Castillo</div>
+                                        <div style="font-size:0.7rem;color:rgba(255,255,255,0.3);">01/03 &#8211; 31/03/2024</div>
+                                    </div>
+                                    <span class="badge-turno bt-diurno">&#9728; Diurno</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════
+                 SECCION: HISTORIAL
+            ════════════════════════ -->
+            <div class="section" id="sec-historial">
+
+                <div class="t-card">
+                    <div class="t-card-header">
+                        <div class="t-card-title">Historial de Asignaciones</div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <div class="search-box">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" placeholder="Buscar empleado...">
+                            </div>
+                            <select class="filter-select">
+                                <option value="">Todos los turnos</option>
+                                <option>Matutino</option>
+                                <option>Vespertino</option>
+                                <option>Diurno</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Empleado</th>
+                                <th>Turno</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Asignado por</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><div class="user-cell"><div class="user-avatar">JM</div><span class="user-name">Juan Martinez</span></div></td>
+                                <td><span class="badge-turno bt-matutino">&#127774; Matutino</span></td>
+                                <td>01/03/2024</td>
+                                <td>31/03/2024</td>
+                                <td>admin.area</td>
+                                <td><span class="badge-estado be-activo">Activo</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon btn-icon-edit" title="Editar">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                        </button>
+                                        <button class="btn-icon btn-icon-delete" title="Eliminar">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="user-cell"><div class="user-avatar" style="background:linear-gradient(135deg,#059669,#047857)">AL</div><span class="user-name">Ana Lopez</span></div></td>
+                                <td><span class="badge-turno bt-vespertino">&#127751; Vespertino</span></td>
+                                <td>15/03/2024</td>
+                                <td>30/03/2024</td>
+                                <td>admin.area</td>
+                                <td><span class="badge-estado be-activo">Activo</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon btn-icon-edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                                        <button class="btn-icon btn-icon-delete"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><div class="user-cell"><div class="user-avatar" style="background:linear-gradient(135deg,#d97706,#b45309)">CR</div><span class="user-name">Carlos Ruiz</span></div></td>
+                                <td><span class="badge-turno bt-diurno">&#9728; Diurno</span></td>
+                                <td>01/02/2024</td>
+                                <td>28/02/2024</td>
+                                <td>admin.area</td>
+                                <td><span class="badge-estado be-inactivo">Vencido</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon btn-icon-edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                                        <button class="btn-icon btn-icon-delete"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="table-footer">
+                        <div class="table-info">Mostrando 3 de 18 asignaciones</div>
+                        <div class="pagination">
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">&#8250;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<script src="/Proyecto_Progra/js/main.js"></script>
+<script>
+    /* Sidebar toggle */
+    document.getElementById('sidebarToggle').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+
+    /* Fecha topbar */
+    var op = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+    document.getElementById('topbarDate').textContent = new Date().toLocaleDateString('es-GT', op);
+
+    /* Navegacion */
+    document.querySelectorAll('.nav-item[data-section]').forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            var sec = this.getAttribute('data-section');
+            var labels = { asignar: 'Asignar Turno', historial: 'Historial de Asignaciones' };
+
+            document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+            document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+            this.classList.add('active');
+
+            var el = document.getElementById('sec-' + sec);
+            if (el) el.classList.add('active');
+
+            document.getElementById('topbarTitle').textContent   = labels[sec] || sec;
+            document.getElementById('breadcrumbSub').textContent = labels[sec] || sec;
+        });
+    });
+
+    /* Seleccionar turno visual */
+    function seleccionarTurno(turno, el) {
+        document.querySelectorAll('.turno-option').forEach(function(o) { o.classList.remove('selected'); });
+        el.classList.add('selected');
+        document.getElementById('turnoSeleccionado').value = turno;
+        actualizarResumen();
+    }
+
+    /* Actualizar panel resumen */
+    function actualizarResumen() {
+        var resumen   = document.getElementById('resumenTurno');
+        var empleado  = document.getElementById('f-empleado');
+        var turno     = document.getElementById('turnoSeleccionado').value;
+        var fInicio   = document.getElementById('f-fechaInicio').value;
+        var fFin      = document.getElementById('f-fechaFin').value;
+
+        if (!turno && !empleado.value) return;
+        resumen.style.display = 'block';
+
+        var empText = empleado.options[empleado.selectedIndex].text;
+        document.getElementById('resEmpleado').textContent = empleado.value ? empText.split(' —')[0] : '—';
+
+        var badgesTurno = {
+            'Matutino':   '<span class="badge-turno bt-matutino">&#127774; Matutino</span>',
+            'Vespertino': '<span class="badge-turno bt-vespertino">&#127751; Vespertino</span>',
+            'Diurno':     '<span class="badge-turno bt-diurno">&#9728; Diurno</span>'
+        };
+        document.getElementById('resTurno').innerHTML = turno ? badgesTurno[turno] : '—';
+
+        if (fInicio && fFin) {
+            document.getElementById('resPeriodo').textContent = fInicio + ' al ' + fFin;
+        }
+    }
+
+    document.getElementById('f-empleado').addEventListener('change', actualizarResumen);
+    document.getElementById('f-fechaInicio').addEventListener('change', actualizarResumen);
+    document.getElementById('f-fechaFin').addEventListener('change', actualizarResumen);
+
+    /* Limpiar formulario */
+    function limpiarFormulario() {
+        document.getElementById('formTurno').reset();
+        document.querySelectorAll('.turno-option').forEach(function(o) { o.classList.remove('selected'); });
+        document.getElementById('turnoSeleccionado').value = '';
+        document.getElementById('resumenTurno').style.display = 'none';
+    }
+
+    /* Validacion submit */
+    document.getElementById('formTurno').addEventListener('submit', function(e) {
+        var valido = true;
+
+        var empleado = document.getElementById('f-empleado').value;
+        var turno    = document.getElementById('turnoSeleccionado').value;
+        var fInicio  = document.getElementById('f-fechaInicio').value;
+        var fFin     = document.getElementById('f-fechaFin').value;
+
+        document.getElementById('err-empleado').textContent  = '';
+        document.getElementById('err-turno').textContent     = '';
+        document.getElementById('err-fechaInicio').textContent = '';
+        document.getElementById('err-fechaFin').textContent  = '';
+
+        if (!empleado) {
+            document.getElementById('err-empleado').textContent = 'Selecciona un empleado.';
+            valido = false;
+        }
+        if (!turno) {
+            document.getElementById('err-turno').textContent = 'Selecciona un turno.';
+            valido = false;
+        }
+        if (!fInicio) {
+            document.getElementById('err-fechaInicio').textContent = 'Ingresa la fecha de inicio.';
+            valido = false;
+        }
+        if (!fFin) {
+            document.getElementById('err-fechaFin').textContent = 'Ingresa la fecha de fin.';
+            valido = false;
+        }
+        if (fInicio && fFin && fFin < fInicio) {
+            document.getElementById('err-fechaFin').textContent = 'La fecha fin debe ser mayor a la fecha inicio.';
+            valido = false;
+        }
+
+        if (!valido) e.preventDefault();
+    });
+</script>
+
+</body>
+</html>
